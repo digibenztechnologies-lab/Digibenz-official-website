@@ -1,0 +1,266 @@
+{
+  "portfolio-banner-coffee-campaign": {
+    "path": "assets/portfolio/banner/coffee-campaign.jpeg",
+    "label": "Coffee Campaign",
+    "section": "Banner",
+    "width": 735,
+    "height": 488,
+    "maxBytes": 1048576
+  },
+  "portfolio-banner-cupcake-billboard": {
+    "path": "assets/portfolio/banner/cupcake-billboard.jpeg",
+    "label": "Cupcake Billboard",
+    "section": "Banner",
+    "width": 735,
+    "height": 490,
+    "maxBytes": 1048576
+  },
+  "portfolio-banner-gym-billboard": {
+    "path": "assets/portfolio/banner/gym-billboard.jpeg",
+    "label": "Gym Billboard",
+    "section": "Banner",
+    "width": 736,
+    "height": 589,
+    "maxBytes": 1048576
+  },
+  "portfolio-banner-ice-cream-campaign": {
+    "path": "assets/portfolio/banner/ice-cream-campaign.jpeg",
+    "label": "Ice Cream Campaign",
+    "section": "Banner",
+    "width": 736,
+    "height": 552,
+    "maxBytes": 1048576
+  },
+  "portfolio-banner-juice-campaign": {
+    "path": "assets/portfolio/banner/juice-campaign.jpeg",
+    "label": "Juice Campaign",
+    "section": "Banner",
+    "width": 735,
+    "height": 490,
+    "maxBytes": 1048576
+  },
+  "portfolio-banner-skincare-billboard": {
+    "path": "assets/portfolio/banner/skincare-billboard.jpeg",
+    "label": "Skincare Billboard",
+    "section": "Banner",
+    "width": 735,
+    "height": 490,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-coffee-brand": {
+    "path": "assets/portfolio/branding/coffee-brand.jpeg",
+    "label": "Coffee Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 1307,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-lifestyle-brand": {
+    "path": "assets/portfolio/branding/lifestyle-brand.jpeg",
+    "label": "Lifestyle Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 1104,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-luxury-brand": {
+    "path": "assets/portfolio/branding/luxury-brand.jpeg",
+    "label": "Luxury Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 1104,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-premium-brand": {
+    "path": "assets/portfolio/branding/premium-brand.jpeg",
+    "label": "Premium Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 1307,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-skincare-brand": {
+    "path": "assets/portfolio/branding/skincare-brand.jpeg",
+    "label": "Skincare Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 736,
+    "maxBytes": 1048576
+  },
+  "portfolio-branding-technology-brand": {
+    "path": "assets/portfolio/branding/technology-brand.jpeg",
+    "label": "Technology Brand",
+    "section": "Branding",
+    "width": 736,
+    "height": 1307,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-aura-serum-box": {
+    "path": "assets/portfolio/packaging/aura-serum-box.jpeg",
+    "label": "Aura Serum Box",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1177,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-banana-chips-packaging": {
+    "path": "assets/portfolio/packaging/banana-chips-packaging.jpeg",
+    "label": "Banana Chips Packaging",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1308,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-brevia-coffee-packaging": {
+    "path": "assets/portfolio/packaging/brevia-coffee-packaging.jpeg",
+    "label": "Brevia Coffee Packaging",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1307,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-green-raisin-pouch": {
+    "path": "assets/portfolio/packaging/green-raisin-pouch.jpeg",
+    "label": "Green Raisin Pouch",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1104,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-matcha-mochi-box": {
+    "path": "assets/portfolio/packaging/matcha-mochi-box.jpeg",
+    "label": "Matcha Mochi Box",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1308,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-premium-sweets-box": {
+    "path": "assets/portfolio/packaging/premium-sweets-box.jpeg",
+    "label": "Premium Sweets Box",
+    "section": "Packaging",
+    "width": 736,
+    "height": 1308,
+    "maxBytes": 1048576
+  },
+  "portfolio-packaging-protein-bar": {
+    "path": "assets/portfolio/packaging/protein-bar.jpeg",
+    "label": "Protein Bar",
+    "section": "Packaging",
+    "width": 675,
+    "height": 1200,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-blueberry-drink": {
+    "path": "assets/portfolio/social-media/blueberry-drink.jpeg",
+    "label": "Blueberry Drink",
+    "section": "Social Media",
+    "width": 736,
+    "height": 1103,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-chocolate-donut": {
+    "path": "assets/portfolio/social-media/chocolate-donut.jpeg",
+    "label": "Chocolate Donut",
+    "section": "Social Media",
+    "width": 736,
+    "height": 981,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-fitness-campaign": {
+    "path": "assets/portfolio/social-media/fitness-campaign.jpeg",
+    "label": "Fitness Campaign",
+    "section": "Social Media",
+    "width": 736,
+    "height": 920,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-lemon-drink": {
+    "path": "assets/portfolio/social-media/lemon-drink.jpeg",
+    "label": "Lemon Drink",
+    "section": "Social Media",
+    "width": 736,
+    "height": 920,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-real-estate-post": {
+    "path": "assets/portfolio/social-media/real-estate-post.jpeg",
+    "label": "Real Estate Post",
+    "section": "Social Media",
+    "width": 736,
+    "height": 920,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-running-sneakers": {
+    "path": "assets/portfolio/social-media/running-sneakers.jpeg",
+    "label": "Running Sneakers",
+    "section": "Social Media",
+    "width": 736,
+    "height": 736,
+    "maxBytes": 1048576
+  },
+  "portfolio-social-media-skincare-campaign": {
+    "path": "assets/portfolio/social-media/skincare-campaign.jpeg",
+    "label": "Skincare Campaign",
+    "section": "Social Media",
+    "width": 735,
+    "height": 1077,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-apparel-storefront": {
+    "path": "assets/portfolio/website-design/apparel-storefront.jpeg",
+    "label": "Apparel Storefront",
+    "section": "Website Design",
+    "width": 736,
+    "height": 736,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-footwear-store": {
+    "path": "assets/portfolio/website-design/footwear-store.jpeg",
+    "label": "Footwear Store",
+    "section": "Website Design",
+    "width": 735,
+    "height": 490,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-furniture-store": {
+    "path": "assets/portfolio/website-design/furniture-store.jpeg",
+    "label": "Furniture Store",
+    "section": "Website Design",
+    "width": 735,
+    "height": 490,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-learning-platform": {
+    "path": "assets/portfolio/website-design/learning-platform.jpeg",
+    "label": "Learning Platform",
+    "section": "Website Design",
+    "width": 736,
+    "height": 552,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-luxury-property": {
+    "path": "assets/portfolio/website-design/luxury-property.jpeg",
+    "label": "Luxury Property",
+    "section": "Website Design",
+    "width": 736,
+    "height": 1104,
+    "maxBytes": 1048576
+  },
+  "portfolio-website-design-travel-experience": {
+    "path": "assets/portfolio/website-design/travel-experience.jpeg",
+    "label": "Travel Experience",
+    "section": "Website Design",
+    "width": 626,
+    "height": 417,
+    "maxBytes": 1048576
+  },
+  "krishan-bhati": {
+    "path": "assets/krishan-bhati.jpeg",
+    "label": "Krishan Bhati",
+    "section": "About Us",
+    "width": 724,
+    "height": 1413,
+    "maxBytes": 1048576
+  }
+}
