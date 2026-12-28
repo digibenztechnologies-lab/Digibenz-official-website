@@ -5,13 +5,36 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/admin/login", "destination": "/api/admin/login-page" },
-    { "source": "/admin", "destination": "/api/admin/dashboard" }
+    {
+      "source": "/admin/login",
+      "destination": "/api/admin/login-page"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/admin/dashboard"
+    }
   ],
   "headers": [
-    { "source": "/admin/:path*", "headers": [
-      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" }
-    ] }
-  ]
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/admin/publish.js": {
+      "maxDuration": 300
+    },
+    "api/admin/upload.js": {
+      "maxDuration": 60
+    }
+  }
 }
