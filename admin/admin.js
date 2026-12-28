@@ -16,7 +16,7 @@ if(document.body.dataset.page==='login'){
 }else{
  let data,csrf,changes={},images={},section='Overview',requestId=null,publishing=false;
  const count=()=>Object.keys(changes).length+Object.keys(images).length;
- function update(){const n=count();$('#pending').textContent=n?n+' pending change'+(n===1?'':'s'):'No changes';$('#publish').disabled=!n||publishing;$('#discard').disabled=!n||publishing;requestId=null}
+ function update(){const n=count();$('#pending').textContent=n?n+' pending change'+(n===1?'':'s'):'No changes';$('#publish').disabled=!n||publishing||!data?.canPublish;$('#discard').disabled=!n||publishing;requestId=null}
  function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
  function navigation(){
   const names=['Overview','Home Page','About Us','Website Design','Social Media','Branding','Packaging','Banner','Contact Details'];
@@ -52,7 +52,7 @@ if(document.body.dataset.page==='login'){
   }
  }
  async function init(){
-  try{const s=await request('session');csrf=s.csrf;data=await request('content');navigation();render()}
+  try{const s=await request('session');csrf=s.csrf;data=await request('content');navigation();render();if(!data.canPublish)notice('Publishing is disabled until the developer configures GitHub publishing.',true)}
   catch(err){if(err.status===401){location.replace('/admin/login');return}notice(err.message,true)}
  }
  $('#logout').onclick=async()=>{if(count()&&!confirm('Discard pending changes and log out?'))return;try{await request('logout',{method:'POST',headers:{'X-Admin-CSRF':csrf},body:'{}'});changes={};images={};location.replace('/admin/login')}catch(e){notice(e.message,true)}};
@@ -75,7 +75,7 @@ if(document.body.dataset.page==='login'){
     await new Promise(resolve=>setTimeout(resolve,5000));
    }
   }catch(e){notice(e.message+' If the connection failed, retry the same publish request to check for an existing commit.',true)}
-  finally{publishing=false;$('#publish').disabled=!count();$('#discard').disabled=!count();$('#pending').textContent=count()?count()+' pending changes':'No changes'}
+  finally{publishing=false;$('#publish').disabled=!count()||!data?.canPublish;$('#discard').disabled=!count();$('#pending').textContent=count()?count()+' pending changes':'No changes'}
  };
  window.addEventListener('beforeunload',e=>{if(count()||publishing){e.preventDefault();e.returnValue=''}});
  init();

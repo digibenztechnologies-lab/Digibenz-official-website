@@ -1,15 +1,20 @@
 const crypto=require('node:crypto');
 const {slots,fields}=require('./content.cjs');
 const env=process.env;
-function config(){
+function config(write=false){
  const owner=env.GITHUB_OWNER||'digibenztechnologies-lab',repo=env.GITHUB_REPO||'Digibenz-official-website',branch=env.GITHUB_BRANCH;
- if(!env.GITHUB_TOKEN||!branch||!/^[\w.-]+$/.test(owner)||!/^[\w.-]+$/.test(repo)||!/^[-\w./]+$/.test(branch)||branch.includes('..'))throw Error('Publishing configuration is missing');
- if(env.VERCEL_ENV==='preview'&&(branch!=='feature/digibenz-admin-panel'||env.ADMIN_PREVIEW_PUBLISH!=='true'))throw Error('Preview publishing is disabled');
- if(env.VERCEL_ENV==='production'&&(branch!=='main'||env.ADMIN_PRODUCTION_PUBLISH!=='true'))throw Error('Production publishing is disabled');
+ if(!branch||!/^[\w.-]+$/.test(owner)||!/^[\w.-]+$/.test(repo)||!/^[-\w./]+$/.test(branch)||branch.includes('..'))throw Error('Content configuration is missing');
+ if(env.VERCEL_ENV==='production'&&branch!=='main')throw Error('Production content branch is invalid');
+ if(write){
+  if(!env.GITHUB_TOKEN)throw Error('Publishing configuration is missing');
+  if(env.VERCEL_ENV==='preview'&&(branch!=='feature/digibenz-admin-panel'||env.ADMIN_PREVIEW_PUBLISH!=='true'))throw Error('Preview publishing is disabled');
+  if(env.VERCEL_ENV==='production'&&env.ADMIN_PRODUCTION_PUBLISH!=='true')throw Error('Production publishing is disabled');
+ }
  return {owner,repo,branch,base:'https://api.github.com/repos/'+owner+'/'+repo};
 }
+function canPublish(){try{config(true);return true}catch{return false}}
 async function api(c,p,method='GET',data){
- const r=await fetch(c.base+p,{method,headers:{Authorization:'Bearer '+env.GITHUB_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json','User-Agent':'Digibenz-Admin'},body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
+ const r=await fetch(c.base+p,{method,headers:{...(env.GITHUB_TOKEN?{Authorization:'Bearer '+env.GITHUB_TOKEN}:{}),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json','User-Agent':'Digibenz-Admin'},body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
  if(!r.ok){const e=Error(r.status===409||r.status===422?'Content conflict or repository request rejected':'GitHub request failed');e.status=r.status;throw e}
  return r.json();
 }
@@ -24,7 +29,7 @@ async function read(c,sha){
  return {map,values};
 }
 async function publish(input,validateImage){
- const c=config(),{base,requestId,changes,images}=input;
+ const c=config(true),{base,requestId,changes,images}=input;
  if(!/^[a-f0-9-]{36}$/.test(requestId||'')||!/^[a-f0-9]{40}$/.test(base||'')||!changes||typeof changes!=='object'||Array.isArray(changes)||!images||typeof images!=='object'||Array.isArray(images))throw Error('Invalid publish request');
  const {validateField}=require('./content.cjs');
  const entries=Object.entries(changes),pics=Object.entries(images);
@@ -58,4 +63,4 @@ async function publish(input,validateImage){
  try{await api(c,'/git/refs/heads/'+c.branch.split('/').map(encodeURIComponent).join('/'),'PATCH',{sha:newCommit.sha,force:false})}catch(e){if(e.status===422||e.status===409)e.status=409;throw e}
  return {sha:newCommit.sha};
 }
-module.exports={config,api,head,read,publish};
+module.exports={config,canPublish,api,head,read,publish};
