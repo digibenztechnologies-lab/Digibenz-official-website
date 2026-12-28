@@ -115,16 +115,22 @@ if(document.body.dataset.page==='login'){
   try{
    for(let i=0;i<60;i++){
     const d=await request('deployment?sha='+sha);
-    const labels={unavailable:'Deployment tracking needs Vercel configuration.',queued:'Deployment queued.',building:'Deployment in progress.',ready:'Preview deployment ready.',ready_unverified:'Build ready. Production domain verification is pending.',live:'Published and verified on digibenz.com.',failed:'Deployment failed.'};
-    notice('GitHub commit '+sha.slice(0,7)+' — '+(labels[d.status]||d.status),d.status==='failed');
-    if(d.url&&/^https:\/\/[a-z0-9.-]+\.vercel\.app$/i.test(d.url)){
-     const link=el('a',' View deployment ↗');link.href=d.url;link.target='_blank';link.rel='noopener';$('#notice').append(link);
+    if(d.status==='live'||d.status==='ready'){
+     notice('Published');
+     sessionStorage.removeItem('db_pending_deployment');return;
     }
-    if(!['queued','building'].includes(d.status)){sessionStorage.removeItem('db_pending_deployment');return}
+    if(d.status==='failed'){
+     notice('Publishing failed. Please try again.',true);
+     sessionStorage.removeItem('db_pending_deployment');return;
+    }
+    if(d.status==='unavailable'){
+     notice('Unable to confirm publishing. Please contact the administrator.',true);return;
+    }
+    notice('Processing');
     await new Promise(resolve=>setTimeout(resolve,5000));
    }
-   notice('Deployment is still pending. Reload this page to check again.');
-  }catch(e){notice('Saved to GitHub. Deployment status could not be checked yet. Reload to retry.',true)}
+   notice('Processing');
+  }catch(e){notice('Processing. Reload to check the status.')}
   finally{tracking=false}
  }
  async function init(){
@@ -137,16 +143,16 @@ if(document.body.dataset.page==='login'){
  $('#confirm-publish').onclick=async()=>{
   $('#confirm').close();if(publishing||!count())return;publishing=true;
   // Keep the same request ID if a response is lost.
-  requestId=requestId||crypto.randomUUID();$('#publish').disabled=true;$('#discard').disabled=true;notice('Validating and saving to GitHub…');
+  requestId=requestId||crypto.randomUUID();$('#publish').disabled=true;$('#discard').disabled=true;notice('Processing');
   try{
-   await stageFiles();notice('Validating and saving to GitHub…');
+   await stageFiles();notice('Processing');
    const r=await request('publish',{method:'POST',headers:{'X-Admin-CSRF':csrf},body:JSON.stringify({base:data.sha,requestId,changes,images,pageEdits,documentLinks,uploads:staged})});
-   changes={};images={};pageEdits={};documentLinks={};files={};staged={};requestId=null;notice('Saved to GitHub. Checking deployment for '+r.sha.slice(0,7)+'…');
+   changes={};images={};pageEdits={};documentLinks={};files={};staged={};requestId=null;notice('Processing');
    const saved=r.sha;
-   try{data=await request('content');navigation();render()}catch{notice('Saved to GitHub. Reload the dashboard to refresh the content.',true);return}
+   try{data=await request('content');navigation();render()}catch{notice('Processing. Reload the dashboard to check the status.');return}
    sessionStorage.setItem('db_pending_deployment',saved);
    await trackDeployment(saved);
-  }catch(e){notice(e.message+' If the connection failed, retry the same publish request to check for an existing commit.',true)}
+  }catch(e){notice('Publishing could not be confirmed. Please try again.',true)}
   finally{publishing=false;$('#publish').disabled=!count()||!data?.canPublish;$('#discard').disabled=!count();$('#pending').textContent=count()?count()+' pending changes':'No changes'}
  };
  window.addEventListener('beforeunload',e=>{if(count()||publishing){e.preventDefault();e.returnValue=''}});
