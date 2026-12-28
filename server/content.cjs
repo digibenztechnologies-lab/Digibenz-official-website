@@ -8,7 +8,7 @@ function validateField(key,value){
  if(!Object.hasOwn(fields,key)||typeof value!=='string') throw Error('Unknown text field');
  const v=value.trim();
  if(!v||v.length>(key.endsWith('description')?600:key.endsWith('title')?120:100)||/[<>\x00-\x1f]/.test(v)) throw Error('Enter valid plain text within the field limit');
- if(key==='contact.email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw Error('Enter a valid email address');
+ if(key==='contact.email'&&!/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$/.test(v))throw Error('Enter a valid email address');
  if(['contact.phone','contact.whatsapp'].includes(key)&&!/^\+?[\d ()-]{10,22}$/.test(v))throw Error('Enter a valid phone number');
  if(key==='contact.whatsapp'&&!/^\d{10,15}$/.test(v.replace(/\D/g,'')))throw Error('Enter a number with country code');
  return v;

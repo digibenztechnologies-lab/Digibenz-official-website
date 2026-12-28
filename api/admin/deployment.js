@@ -18,7 +18,7 @@ module.exports=async(req,res)=>{
  let status=state==='ERROR'||state==='CANCELED'?'failed':state==='READY'?'ready':'building';
  if(status==='ready'&&target==='production'){
   const alias=await fetch('https://api.vercel.com/v4/aliases/digibenz.com?teamId='+encodeURIComponent(team),{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(15000)});
-  if(!alias.ok)status='ready_unverified';else {const info=await alias.json();status=(info.deploymentId===match.uid||info.deployment?.id===match.uid)?'live':'ready_unverified'}
+  if(!alias.ok)status='ready_unverified';else {const info=await alias.json();status=((match.id||match.uid)&&(info.deploymentId===(match.id||match.uid)||info.deployment?.id===(match.id||match.uid)))?'live':'ready_unverified'}
  }
  return a.send(res,200,{status,url:match.url?'https://'+match.url:undefined});
  }catch{return a.send(res,503,{error:'Deployment status unavailable'})}
