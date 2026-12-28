@@ -1,0 +1,32 @@
+# DigiBenz website admin panel
+
+## Development status
+
+This is a restricted, single-administrator content editor. The development branch is `feature/digibenz-admin-panel`. The admin routes are `/admin/login` and `/admin`. Login and publishing remain disabled until their server-side configuration is supplied. Do not enable production before owner approval.
+
+The first build preserves the existing public HTML and assets. Build-time bindings in `server/content.cjs` apply approved text changes from `content/editable.json`. The website remains static. Admin-only styles and scripts are isolated under `admin/`. Existing enquiry integrations, analytics and public styling are unchanged.
+
+## Editable content
+
+The allowlists are `server/text-fields.json` and `server/image-slots.json`. The dashboard displays the actual current images, dimensions and size limits. Approved image slots cover the portfolio categories and founder portrait. Only JPEG replacements with the original dimensions, normal orientation and up to 1 MiB each are accepted. Combined decoded upload size is limited to 2 MiB per publish. Shared assets update everywhere they are used. The homepage video and logo are locked. No local PDF files were found in the audit, so no PDF editor is included. Public phone, WhatsApp and email fields do not change enquiry destinations. Other content, layout, links and files are locked.
+
+## Preview setup
+
+1. In the existing Vercel project, confirm the development branch has a Preview deployment. Use its stable branch URL as `ADMIN_ORIGIN` including https and no path. If using another preview URL, update the origin to that exact origin and redeploy.
+2. In an interactive terminal in the project, run `node scripts/password-hash.cjs`. Enter a new private password of at least 14 characters. Copy the resulting hash into the server-only `ADMIN_PASSWORD_HASH` variable. Set `ADMIN_USERNAME` to the desired single username. Generate a random session secret with `node -e "process.stdout.write(require('node:crypto').randomBytes(48).toString('base64url'))"` and save it as `ADMIN_SESSION_SECRET`. Keep all values private. The password shared in the project brief should be replaced.
+3. Create a fine-grained GitHub token limited to this repository with Contents read/write and Metadata read. Set `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO` and `GITHUB_BRANCH` as shown in `.env.example`. Token permissions cover the repository, so protect it carefully. Confirm branch rules permit the intended non-force update and Vercel allows deployments from the token's commit author. Set `ADMIN_PREVIEW_PUBLISH=true` only when ready to test on the development branch. Keep `ADMIN_PRODUCTION_PUBLISH=false`.
+4. For deployment status, set a read-only Vercel token in `VERCEL_API_TOKEN` and the existing `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`. Without these, saving can work but deployment verification is unavailable.
+5. Configure and test a durable rate limit before enabling login. Vercel WAF supports fixed-window limits by IP, with one rate-limit rule per Hobby project and regional counters. A suggested rule matches POST requests to `/api/admin/login`, limits each IP to 10 requests per 60 seconds, and returns 429. Confirm availability, pricing and that the rule actually covers the preview deployment before setting `ADMIN_RATE_LIMIT_CONFIGURED=true`. The flag is an operator assertion, not automatic proof of enforcement. WAF changes can affect the project’s production deployment. Obtain approval before publishing any project-wide rule. If preview-only enforcement is unavailable, keep login disabled until an approved protection is in place. See https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting .
+6. Set these variables for Preview only, preferably scoped to the development branch, then redeploy the preview. Never prefix secrets with public environment variable names. Do not commit real `.env` files. Visit `/admin/login` on the preview URL.
+
+## Publishing and verification
+
+Sign in, select a section, edit text or select a replacement JPEG and review its preview. Discard cancels all pending changes. Publish asks for confirmation and creates a single GitHub commit after server validation. Concurrent branch changes are rejected. If a response is lost, retry without editing to recover the earlier commit. The dashboard checks the matching Vercel deployment when configured. A ready preview is not a live production deployment. Production status requires a matching deployment and domain alias. If deployment fails, the commit remains in GitHub and a developer should inspect the build logs.
+
+Before production activation, review the branch and obtain explicit approval. Merge through the normal GitHub workflow only after review. Configure Production variables separately with `GITHUB_BRANCH=main`, approved rate limiting and `ADMIN_PRODUCTION_PUBLISH=true`. Set the production origin to the canonical domain. Verify the deployment and login before allowing content changes. No production credentials are included in this branch.
+
+## Maintenance and troubleshooting
+
+Rotate the password by generating a new hash and redeploying. Rotate `ADMIN_SESSION_SECRET` and redeploy to invalidate all existing sessions. Logout clears the browser cookie. Sessions otherwise expire after one hour. Rotate and revoke GitHub tokens in GitHub and update the server variable. Rotate the Vercel token similarly. Use Vercel logs and GitHub deployment status to investigate failures without copying secrets. A 403 can indicate an origin or CSRF mismatch. A 409 means the branch changed. Reload and review changes before publishing again. A 503 usually indicates missing configuration. Check JPEG dimensions and size if uploads fail.
+
+Developers must pull the latest content commits before editing the site. Review allowlist bindings when changing public markup. The original source HTML is the template; approved edits are applied at build time. Repository history grows with each image replacement. GitHub API limits and Vercel build and function quotas apply. No additional paid services have been added. Vercel Hobby is restricted to personal, non-commercial use. A business site must use an eligible plan. WAF rate limiting has usage-based pricing and regional limitations. Review https://vercel.com/legal/terms and https://vercel.com/pricing before activation. No billing plan has been changed.

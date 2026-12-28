@@ -1,0 +1,37 @@
+{
+  "home.title": {
+    "label": "Home hero heading",
+    "section": "Home Page",
+    "value": "Make your brand impossible to ignore."
+  },
+  "home.description": {
+    "label": "Home hero description",
+    "section": "Home Page",
+    "value": "Digibenz Technologies helps businesses of every kind grow with thoughtful digital marketing, creative campaigns and modern websites."
+  },
+  "about.title": {
+    "label": "About Us heading",
+    "section": "About Us",
+    "value": "Empowering businesses in the digital era."
+  },
+  "about.description": {
+    "label": "About Us introduction",
+    "section": "About Us",
+    "value": "At Digibenz Technologies, we are more than a digital marketing agency. We are your growth partner, helping you build a stronger online presence, reach the right audience and make meaningful progress."
+  },
+  "contact.phone": {
+    "label": "Public phone",
+    "section": "Contact Details",
+    "value": "+91 99588 73465"
+  },
+  "contact.whatsapp": {
+    "label": "WhatsApp number",
+    "section": "Contact Details",
+    "value": "+91 99588 73465"
+  },
+  "contact.email": {
+    "label": "Public email",
+    "section": "Contact Details",
+    "value": "info@digibenz.com"
+  }
+}
